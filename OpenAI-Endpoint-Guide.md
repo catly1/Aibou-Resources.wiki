@@ -84,3 +84,18 @@ Open the **Aibou App** on your Android device and navigate to your API configura
      *(Ollama ignores the API key, but standard OpenAI clients require a non-empty string here).*
    - **Model Name:** `aibou-gemma4`
 3. Tap **Save / Test** to activate the endpoint!
+
+---
+
+## Optional: Access Outside Your Local Network (Tailscale)
+If you want to use Aibou with your local model while away from home (on mobile data or external Wi-Fi) without risking security by port forwarding your router, you can use **[Tailscale](https://tailscale.com/)**:
+
+1. Install the Tailscale app on both your PC running Ollama and your Android device running Aibou.
+2. Log into the same Tailscale account on both devices to connect them to your private virtual mesh network (Tailnet).
+3. Find your PC's **Tailscale IP address** in the app (usually starting with `100.x.x.x`).
+4. In Aibou, replace your home local IP in the **API URL** with your PC's Tailscale IP:  
+   `http://<YOUR-TAILSCALE-IP>:11434/v1/chat/completions`  
+   *(Example: `http://100.85.23.41:11434/v1/chat/completions`)*
+
+As long as Tailscale is running on both devices and Ollama is set to listen on `0.0.0.0` (from Step 3), Aibou can securely communicate with your PC's LLM from anywhere in the world!
+
